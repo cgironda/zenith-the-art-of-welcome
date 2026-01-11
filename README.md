@@ -1,6 +1,6 @@
 # Zenith - The Art of Welcome
 
-[aureliabutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cgironda/zenith-the-art-of-welcome)
 
 Zenith is a visually breathtaking, minimalist single-page application designed to master the art of the 'First Impression'. While the functional requirement is simple—displaying a welcome message—the execution serves as a showcase of modern UI/UX principles, featuring fluid animations, ambient lighting effects, and interactive typography.
 
@@ -81,7 +81,7 @@ This project is optimized for deployment on Cloudflare Workers.
 
 You can deploy this project instantly using the button below:
 
-[aureliabutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cgironda/zenith-the-art-of-welcome)
 
 ### Manual Deployment
 
