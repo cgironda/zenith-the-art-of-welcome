@@ -1,15 +1,14 @@
 import { useState } from 'react';
-import { motion, Variants } from 'framer-motion';
-import { ArrowRight, Sparkles, Info } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import confetti from 'canvas-confetti';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 interface WelcomeHeroProps {
   greeting?: string;
-  onLearnMore?: () => void;
 }
-export function WelcomeHero({ greeting = "Welcome", onLearnMore }: WelcomeHeroProps) {
+export function WelcomeHero({ greeting = "Welcome" }: WelcomeHeroProps) {
   const [isHovered, setIsHovered] = useState(false);
   const handleStart = () => {
     // Confetti explosion configuration
@@ -33,7 +32,7 @@ export function WelcomeHero({ greeting = "Welcome", onLearnMore }: WelcomeHeroPr
     });
   };
   // Animation Variants
-  const containerVariants: Variants = {
+  const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -43,7 +42,7 @@ export function WelcomeHero({ greeting = "Welcome", onLearnMore }: WelcomeHeroPr
       },
     },
   };
-  const itemVariants: Variants = {
+  const itemVariants = {
     hidden: { y: 20, opacity: 0 },
     visible: {
       y: 0,
@@ -56,7 +55,7 @@ export function WelcomeHero({ greeting = "Welcome", onLearnMore }: WelcomeHeroPr
     },
   };
   return (
-    <div className="relative z-10 flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
+    <div className="relative z-10 flex flex-col items-center justify-center min-h-[60vh] text-center">
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -65,7 +64,7 @@ export function WelcomeHero({ greeting = "Welcome", onLearnMore }: WelcomeHeroPr
       >
         {/* Status Badge */}
         <motion.div variants={itemVariants} className="flex justify-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/50 backdrop-blur-sm border border-border/50 text-xs font-medium text-muted-foreground shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/50 backdrop-blur-sm border border-border/50 text-xs font-medium text-muted-foreground">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
@@ -76,12 +75,12 @@ export function WelcomeHero({ greeting = "Welcome", onLearnMore }: WelcomeHeroPr
         {/* Main Heading with Staggered Character Animation */}
         <motion.h1 variants={itemVariants} className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-foreground">
           {greeting.split(" ").map((word, i) => (
-            <span key={i} className="inline-block mr-3 md:mr-4 last:mr-0">
+            <span key={i} className="inline-block mr-4 last:mr-0">
               {word.split("").map((char, j) => (
                 <motion.span
                   key={j}
-                  className="inline-block cursor-default hover:text-indigo-500 transition-colors duration-300"
-                  whileHover={{ scale: 1.1 }}
+                  className="inline-block cursor-default"
+                  whileHover={{ scale: 1.1, color: "var(--indigo-500)" }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
                   {char}
@@ -90,22 +89,21 @@ export function WelcomeHero({ greeting = "Welcome", onLearnMore }: WelcomeHeroPr
             </span>
           ))}
           <br className="hidden md:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 animate-gradient-x">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">
             Experience
           </span>
         </motion.h1>
         {/* Subtitle */}
         <motion.p variants={itemVariants} className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          A boilerplate designed for the art of the first impression.
+          A boilerplate designed for the art of the first impression. 
           Crafted with obsessive attention to detail, motion, and visual harmony.
         </motion.p>
-        {/* Interactive CTA Buttons */}
-        <motion.div variants={itemVariants} className="pt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-          {/* Primary Button */}
+        {/* Interactive CTA Button */}
+        <motion.div variants={itemVariants} className="pt-8">
           <motion.div
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="relative inline-block group w-full sm:w-auto"
+            className="relative inline-block group"
           >
             {/* Bloom Effect */}
             <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200" />
@@ -114,30 +112,12 @@ export function WelcomeHero({ greeting = "Welcome", onLearnMore }: WelcomeHeroPr
               onClick={handleStart}
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
-              className="relative w-full sm:w-auto h-14 px-8 text-lg bg-background text-foreground border border-input hover:bg-accent hover:text-accent-foreground transition-all duration-300"
+              className="relative h-14 px-8 text-lg bg-background text-foreground border border-input hover:bg-accent hover:text-accent-foreground transition-all duration-300"
             >
               <span className="mr-2">Get Started</span>
               <ArrowRight className={cn("w-5 h-5 transition-transform duration-300", isHovered ? "translate-x-1" : "")} />
             </Button>
           </motion.div>
-          {/* Secondary Button */}
-          {onLearnMore && (
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full sm:w-auto"
-            >
-              <Button
-                variant="outline"
-                size="lg"
-                onClick={onLearnMore}
-                className="w-full sm:w-auto h-14 px-8 text-lg border-2 border-muted hover:border-indigo-500/50 hover:bg-secondary/50 transition-all duration-300"
-              >
-                <Info className="w-5 h-5 mr-2 text-muted-foreground" />
-                Learn More
-              </Button>
-            </motion.div>
-          )}
         </motion.div>
       </motion.div>
     </div>
