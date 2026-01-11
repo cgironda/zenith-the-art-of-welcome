@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import confetti from 'canvas-confetti';
@@ -32,7 +32,7 @@ export function WelcomeHero({ greeting = "Welcome" }: WelcomeHeroProps) {
     });
   };
   // Animation Variants
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -42,7 +42,7 @@ export function WelcomeHero({ greeting = "Welcome" }: WelcomeHeroProps) {
       },
     },
   };
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { y: 20, opacity: 0 },
     visible: {
       y: 0,
@@ -95,7 +95,7 @@ export function WelcomeHero({ greeting = "Welcome" }: WelcomeHeroProps) {
         </motion.h1>
         {/* Subtitle */}
         <motion.p variants={itemVariants} className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          A boilerplate designed for the art of the first impression. 
+          A boilerplate designed for the art of the first impression.
           Crafted with obsessive attention to detail, motion, and visual harmony.
         </motion.p>
         {/* Interactive CTA Button */}
